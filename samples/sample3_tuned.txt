@@ -1,0 +1,59 @@
+Let me analyze this request:
+
+A 3D miniature diorama of a study (書房). The requirements are:
+- A foldable wooden ladder leaning against a tall book wall
+- Under the ladder, a small reading spot for one person
+- On the top platform of the ladder, old book covers visible on the high shelves
+- A little hedgehog taking notes/excerpts below
+- A squirrel on the platform has found an out-of-print picture book
+- The ladder is fixed to the wall with side metal hinges and hooks
+- Above and below the ladder, an open, clear space
+
+This is a wonderful narrative scene. Let's design it as a "toy box" miniature diorama.
+
+Main elements:
+1. **Base**: A wooden desk base or rounded plinth (base) — like a diorama stage. A rounded wooden board with soft bevels would be good.
+
+2. **Tall book wall**: A bookshelf/tall wall lined with books — books with various spines, tilted, some with bookends. The wall should be tall enough that the ladder reaches high up. Books in a soft, muted color palette.
+
+3. **Foldable wooden ladder**: A folding step ladder with wooden rungs, slightly rounded edges, a small platform at the top. Metal hinges (brass/copper) connecting the two sides, wall hooks/hooks at the top. The ladder leans at an angle against the wall.
+
+4. **Reading spot under the ladder**: A soft cushion/rug, warm light (a small lamp or candle?), a mug of tea, maybe scattered papers. Just room for one person.
+
+5. **Hedgehog below**: Sitting, writing in a notebook with a tiny pencil, quills (spines) — cute round shape, big eyes, small nose. Takes notes on excerpts — has a notebook open.
+
+6. **Squirrel on the top platform**: Holding a picture book (out-of-print illustrated book), fluffy tail curled up, looking down happily.
+
+7. **Atmosphere**: Warm afternoon light streaming in (maybe a window shaft of light / dust particles), gentle breathing animation, dust floating in the light, a faint sway.
+
+Technical approach:
+- Single HTML file, Three.js from CDN (importmap for three@0.160.0 etc.)
+- OrbitControls with damping, restricted polar angle
+- Rounded geometry: RoundedBoxGeometry? That's not in core three.js but in examples/jsm/geometries/RoundedBoxGeometry.js. Can import from jsm via CDN. Use unpkg or jsdelivr importmap for three/addons.
+
+Let me plan the geometry construction:
+
+**Materials**: Use MeshStandardMaterial/MeshPhysicalMaterial with high roughness variation. For a studio-like look, use RoomEnvironment (from three/addons) for PMREM environment lighting. Gives soft ambient reflections without HDR files. `new THREE.PMREMGenerator(renderer)` with `RoomEnvironment` — perfect for a toy-like soft look.
+
+Add a warm key DirectionalLight with shadows (soft shadow map), a fill light, and maybe a warm point light near the reading spot (a small lamp).
+
+**Shadows**: PCFSoftShadowMap, contact shadow via a blurred shadow plane? Simplest: place a ground plane that receives shadows with a soft shadow radius. Could add a "contact shadow" trick too: render a dark radial gradient texture under objects. Actually a canvas-generated radial gradient texture on a plane can give a nice blob shadow. Combine real shadows + soft blobs.
+
+**Rounded shapes**:
+- RoundedBoxGeometry from 'three/addons/geometries/RoundedBoxGeometry.js'
+- Spheres, capsules, LatheGeometry for mugs, pots
+- TorusGeometry for rings
+- TubeGeometry along curves for organic pipes/tails
+
+**Hedgehog**:
+- Body: a squashed sphere (scaled sphere), a bit egg-shaped
+- Face: lighter tan front, small black nose (sphere), eyes (two glossy spheres), tiny ears
+- Quills: a cluster of short cone spikes on the back — many small cones oriented along the normals of a hemisphere, with slight random jitter. Or use an icosahedron with displacement? Cones are simpler and cuter — about 80–120 small cones, brown/dark, slightly rounded (cone with small tip). Use InstancedMesh for performance.
+- Feet: small spheres
+- Arms: small capsules reaching toward the notebook
+- Tail: a small nub
+
+**Squirrel**:
+- Body: capsule/egg shape, sitting upright
+- Head: sphere with muzzle, ears (flattened spheres/cones)
+- Fluffy tail: curved tube (TubeGeometry along a CatmullRom curve) with a scale gradient? TubeGeometry has constant radius; instead build a custom curve and use multiple stacked spheres with decreasing radius, or a tapered tube by scaling

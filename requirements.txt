@@ -1,0 +1,9 @@
+torch==2.5.1
+transformers==5.8.0
+peft==0.22.0
+bitsandbytes==0.50.2
+accelerate>=1.7
+datasets>=3.6
+triton==3.9.0
+flash-linear-attention
+causal-conv1d
