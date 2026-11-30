@@ -2,6 +2,8 @@
 
 用 **QLoRA（4-bit NF4 + LoRA）** 微调 `Qwen/Qwen3.8-27B`，数据来自 [Fable-Kawaii-3D-ThreeJS](https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS)：让模型学会「中文场景描述 → 先规划、再输出单文件 Three.js HTML」。
 
+> 适配器已发布：https://huggingface.co/dya/Qwen3.8-27B-Fable-Kawaii-QLoRA
+
 > 这是一个**跑通并验证过**的最小工程：包含数据构建、4-bit 加载、LoRA 训练、推理对比，以及在 2026 年新架构上踩过的全部坑。
 
 ## 结果
@@ -80,7 +82,7 @@ python src/infer_qlora.py --adapter ./out/lora --index 0 --max_new_tokens 1024
 
 - 4K 会截断样本（原始单条 10–14K token），想吃全样本需要 torch≥2.6 的新栈或双卡；
 - 30 步只是跑通，稳定风格迁移建议 300–600 步、lr 1e-5~2e-5；
-- LoRA 适配器已发布在 HuggingFace（见右侧/下方链接）。
+- LoRA 适配器已发布：https://huggingface.co/dya/Qwen3.8-27B-Fable-Kawaii-QLoRA
 
 ## License
 
