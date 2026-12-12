@@ -35,6 +35,14 @@ docs/微调记录.md        # 完整记录：环境、配置、三轮实验、�
 samples/               # 微调后的生成样例
 ```
 
+## SFT 24K 子项目（Blender / Three.js Agent）
+
+本仓库还包含一个独立的 8×A800 / 24K SFT 子项目，记录全量 Video-Coder + 1,000 自蒸馏数据的
+训练方案、复盘和脚本，复用同一 Qwen3.8-27B 基座：
+
+- [sft-24k/README.md](sft-24k/README.md)
+- [8 卡 24K 复盘](sft-24k/docs/8卡24K全量方案复盘.md)
+
 ## 关键环境（非常重要）
 
 Qwen3.8 的 config 要求 `transformers >= 5.8`，但 **不要用 5.24**——它强制 `torch>=2.6`，会多下 3 GB 的 torch/CUDA。本项目实测可用组合：
