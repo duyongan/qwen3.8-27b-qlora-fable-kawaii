@@ -1,0 +1,18 @@
+# Core training stack for Qwen3.8-27B QLoRA SFT.
+# The 7-GPU/8-GPU scripts were verified with this stack.
+torch==2.5.1
+transformers==5.8.0
+peft==0.22.0
+bitsandbytes==0.50.2
+accelerate>=1.0.0
+datasets>=3.0.0
+
+# Qwen3.5 linear-attention fast path (strongly recommended; without it the
+# linear-attention layers fall back to PyTorch and a step can take 400+ s).
+triton==3.9.0
+flash-linear-attention
+
+# causal-conv1d must be built from source:
+#   git clone --depth 1 https://github.com/Dao-AILab/causal-conv1d.git
+#   pip install ./causal-conv1d --no-build-isolation --no-deps
+# See src/README.md.

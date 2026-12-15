@@ -1,0 +1,59 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+secrets/
+credentials*
+api_key*
+*_secret*
+
+# Model weights / checkpoints
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.gguf
+
+# Large data / outputs
+data/
+datasets/
+outputs/
+checkpoints/
+runs/
+wandb/
+*.mp4
+*.glb
+*.blend
+*.zip
+*.tar
+*.tar.gz
+
+# Prepared data / local env / caches
+prepared_*.jsonl
+prepared_*.manifest.json
+configs/*.env
+models/
+*.arrow
+hf_cache/
+.cache/
